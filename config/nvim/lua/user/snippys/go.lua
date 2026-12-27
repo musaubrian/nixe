@@ -1,4 +1,4 @@
-local s = require "snippy.init"
+local s = require "plugins.custom.snippy"
 
 s.add {
   go = {

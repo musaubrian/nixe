@@ -1,3 +1,3 @@
-require "custom.snippys.go"
-require "custom.snippys.md"
-require "custom.snippys.typescript"
+require "user.snippys.go"
+require "user.snippys.md"
+require "user.snippys.typescript"

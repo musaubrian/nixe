@@ -7,15 +7,14 @@ alias t="cd ~/thirdparty/"
 alias clone="~/.local/bin/scripts/clone.sh"
 alias renix="~/.local/bin/scripts/renix.sh"
 alias yt="~/.local/bin/scripts/yt.sh"
-alias ms="~/.local/bin/scripts/music.sh"
+alias ms="~/thirdparty/navidrome/music-pipeline.sh"
 alias titly="python ~/.local/bin/scripts/titly.py"
 alias ...=../..
-alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox}'
+alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.node_modules}'
 alias l='ls -lah'
 alias la='ls -lAh'
 alias ll='ls -lh'
 alias ls='ls --color=tty'
-alias lsa='ls -lah'
 alias md='mkdir -p'
 alias reload='source ~/.profile && clear'
 alias f="~/.local/bin/scripts/f.sh"
@@ -35,5 +34,3 @@ alias zigdocs="xdg-open ~/thirdparty/zig/doc/langref.html"
 alias tree="tree --gitignore"
 alias wf="~/.local/bin/scripts/wf.sh"
 alias resik="sik -index ~/personal/notes"
-alias ct-up="~/.local/bin/scripts/cursor-tab-up.sh"
-alias ct-down="pkill -f 'llama serve'"

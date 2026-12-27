@@ -16,7 +16,7 @@
       llvm stylua lua-language-server tinymist ty svelte-language-server \
       marksman gopls tailwindcss-language-server noto-fonts noto-fonts-cjk noto-fonts-emoji \
       ttf-dejavu ttf-jetbrains-mono gnu-free-fonts waybar wl-clipboard cliphist \
-      btop jujutsu kitty nwg-look
+      btop jujutsu kitty nwg-look cups slang
 }
 
 :wp niri_packages {
@@ -25,10 +25,9 @@
 }
 
 :wp keys_and_stash {
-  :b create @home/.shh/
   :b create @home/.db/
 
-  :ex git clone git@github.com:musaubrian/stash ~/personal/stash --depth=1
+  :ex git clone git@github.com:musaubrian/stash @home/personal/stash --depth=1
   :ex ./install.sh
 }
 
@@ -60,14 +59,6 @@
   :sym @home/personal/nixe/config/shell/.aliases @home/.aliases
   :sym @home/personal/nixe/config/shell/.profile @home/.profile
   :sym @home/personal/nixe/pi/ @home/.pi
-}
-
-:wp fonts {
-  :b create @home/.fonts/
-  :ex wget https://github.com/ahatem/IoskeleyMono/releases/download/v2.1.0/IoskeleyMono-Term.zip -O ./IoskeleyMono-Term.zip
-  :ex unzip -q -o IoskeleyMono-Term.zip -d IoskeleyMono-Term
-  :b move ./IoskeleyMono-Term/ @home/.fonts/IoskeleyMono-Term/
-  :ex fc-cache
 }
 
 :wp zf {

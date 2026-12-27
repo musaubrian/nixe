@@ -3,7 +3,7 @@
 --- kinda inspired by @tsoding's tatr
 ---
 
-local c = require "custom.common"
+local c = require "plugins.custom.common"
 
 --- Walk upwards till we find .git
 local function find_project_root()

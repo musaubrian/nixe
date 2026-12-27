@@ -1,0 +1,5 @@
+require "user.colorscheme"
+require "user.opts"
+require "user.stuff"
+require "user.keys"
+require "user.dir"

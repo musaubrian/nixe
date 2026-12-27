@@ -52,7 +52,7 @@ local function virtual_text_document_handler(uri, res, client)
   end
 
   local lines = vim.split(res.result, "\n")
-  local bufnr = vim.uri_to_bufnr(uri)
+  local bufnr = vim.uri.to_buf(uri)
 
   local current_buf = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
   if #current_buf ~= 0 then
@@ -146,11 +146,11 @@ return {
       client:exec_cmd({
         title = "DenolsCache",
         command = "deno.cache",
-        arguments = { {}, vim.uri_from_bufnr(bufnr) },
+        arguments = { {}, vim.uri.from_buf(bufnr) },
       }, { bufnr = bufnr }, function(err, _, ctx)
         if err then
           local uri = ctx.params.arguments[2]
-          vim.notify("cache command failed for" .. vim.uri_to_fname(uri), vim.log.levels.ERROR)
+          vim.notify("cache command failed for" .. vim.uri.to_fname(uri), vim.log.levels.ERROR)
         end
       end)
     end, {

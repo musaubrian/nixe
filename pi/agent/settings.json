@@ -1,13 +1,18 @@
 {
-  "lastChangelogVersion": "1.1.0",
+  "lastChangelogVersion": "1.10.0",
   "packages": [
-    "https://github.com/gsanhueza/pi-llama-cpp",
     "npm:@ff-labs/pi-fff",
     "git:github.com/nicobailon/pi-web-access"
   ],
   "hideThinkingBlock": true,
   "quietStartup": true,
   "enableInstallTelemetry": false,
-  "defaultTools": [ "+codemode" ],
-  "theme": "system"
+  "defaultTools": [
+    "+codemode"
+  ],
+  "theme": "system",
+  "collapseChangelog": true,
+  "extensionChangelogVersions": {
+    "{\"source\":\"git:github.com/nicobailon/pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  }
 }

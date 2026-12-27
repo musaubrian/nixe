@@ -18,10 +18,8 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
         jsonc = { "oxfmt" },
         vue = { "oxfmt" },
         html = { "oxfmt" },
-        -- css = { "oxfmt" },
         go = { "goimports" },
         python = { "ruff_format" },
-        rust = { "rustfmt" },
         typst = { "typstyle" },
       },
     }

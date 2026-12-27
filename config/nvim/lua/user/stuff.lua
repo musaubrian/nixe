@@ -1,12 +1,9 @@
 local me_group = vim.api.nvim_create_augroup("MeGroup", { clear = true })
-local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 
 -- [[ Highlight on yank ]]
 vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.hl.hl_op()
-  end,
-  group = highlight_group,
+  callback = vim.hl.hl_op,
+  group = me_group,
   pattern = "*",
 })
 
@@ -35,7 +32,7 @@ vim.api.nvim_create_autocmd({ "TermOpen" }, {
 })
 
 vim.api.nvim_create_user_command("GenId", function()
-  local c = require "custom.common"
+  local c = require "plugins.custom.common"
   local id = c.GenId()
   if not id or id == "" then
     vim.notify("[GenId] Failed to gen id, bailing", vim.log.levels.ERROR)
@@ -61,10 +58,6 @@ vim.api.nvim_create_user_command("Term", function()
   vim.cmd "18split |term"
 end, { desc = "Open terminal in split mode at the bottom" })
 
-vim.api.nvim_create_user_command("FTerm", function()
-  vim.cmd "term"
-end, { desc = "Open terminal in *full screen mode" })
-
 vim.diagnostic.config {
   virtual_text = false,
   virtual_lines = {
@@ -73,7 +66,7 @@ vim.diagnostic.config {
 }
 
 vim.api.nvim_create_autocmd("LspAttach", {
-  group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
+  group = me_group,
   callback = function(event)
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     if client == nil then
@@ -135,14 +128,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.cmd [[
   let g:did_install_default_menus = 1
-  let g:loaded_netrwPlugin = 0
   let g:loaded_python3_provider = 0
 
   aunmenu PopUp
   autocmd! nvim.popupmenu
+  syntax off
 ]]
-
-vim.cmd "syntax off"
 
 vim.api.nvim_create_user_command("PackClean", function()
   local active_plugins = {}

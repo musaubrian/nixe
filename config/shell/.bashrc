@@ -74,7 +74,6 @@ xterm*|rxvt*)
     ;;
 esac
 
-
 # Show Git branch in prompt (no color)
 GIT_PS1_SHOWDIRTYSTATE=1
 GIT_PS1_SHOWUPSTREAM="auto"
@@ -165,19 +164,14 @@ export PATH="$PATH:$ANDROID_HOME/platform-tools"
 export PATH="$PATH:$HOME/.cargo/bin"
 export PATH="$PATH:$HOME/thirdparty/zig/"
 
-
 navigate() {
    source ~/.local/bin/scripts/f.sh
 }
-sessions() {
-    source ~/.local/bin/scripts/detached.sh
-}
 
 bind -x '"\ef":navigate'
-bind -x '"\ed":sessions'
 
-
-gg -lst
 . "$HOME/.cargo/env"
 export NEXT_TELEMETRY_DEBUG=1
 # honestly why windows
+
+export PATH="$PATH:/home/sm/roc-linux_x86_64-0.1.0"

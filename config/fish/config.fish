@@ -8,16 +8,11 @@ function navigate
     set -l result (bash ~/.local/bin/scripts/f.sh fish)
     if test -n "$result"; and test "$result" != "[ERROR]: No directory selected"
         cd "$result"
+        commandline -f repaint
     end
 end
 
-function sessions
-    bash ~/.local/bin/scripts/detached.sh
-end
-
 bind \ef navigate
-bind \ed sessions
-
 
 if test -d "$HOME/.local/bin"
     set -gx PATH "$HOME/.local/bin" $PATH
@@ -46,3 +41,5 @@ end
 
 alias reload='source ~/.config/fish/config.fish; and clear'
 source ~/.local/bin/scripts/pgs.fish
+
+~/.local/bin/mise activate fish | source # added by https://mise.run/fish

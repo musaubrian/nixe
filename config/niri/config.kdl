@@ -78,6 +78,10 @@ input {
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
+output "HDMI-A-1" {
+    mode "1920x1200@60"
+}
+
 output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
@@ -244,7 +248,7 @@ spawn-at-startup "mako"
 
 
 spawn-sh-at-startup "brightnessctl s 5%"
-spawn-sh-at-startup "swaybg -i ~/.local/share/walls/pond.jpg"
+spawn-sh-at-startup "swaybg -i ~/.local/share/walls/pixelated_city.png"
 spawn-sh-at-startup "sik -b"
 spawn-sh-at-startup "syncthing --no-browser"
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
@@ -288,16 +292,6 @@ animations {
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Window-Rules
-
-// Work around WezTerm's initial configure bug
-// by setting an empty default-column-width.
-window-rule {
-    // This regular expression is intentionally made as specific as possible,
-    // since this is the default config, and we want no false positives.
-    // You can get away with just app-id="wezterm" if you want.
-    // match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    // default-column-width {}
-}
 
 
 // Floating windows
@@ -357,7 +351,9 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Run an Application" { spawn "fuzzel"; }
     // Mod+Shift+L { spawn ""; }
-    Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "swaylock -c 0b0f14"; }
+    Super+L hotkey-overlay-title="Lock the Screen: swaylock" {
+        spawn-sh "swaylock  -e -i ~/.local/share/walls/pixelated_city_blurred.png";
+    }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
